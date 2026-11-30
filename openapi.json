@@ -80,7 +80,8 @@
     "/api/search/stage": {
       "get": {
         "summary": "Search stages by selected text fields",
-        "description": "Searches stage_cache with case-insensitive, literal substring LIKE matching. Selected fields are combined with OR.",
+        "description": "Due to abuse. Requires a search JWT now. Searches stage_cache with case-insensitive, literal substring LIKE matching. Selected fields are combined with OR.",
+        "security": [{ "searchBearer": [] }],
         "parameters": [
           {
             "name": "q",
@@ -127,7 +128,7 @@
             }
           },
           "400": {
-            "description": "Missing or empty search keyword, or empty/invalid search fields.",
+            "description": "Missing Cloudflare connecting IP, missing or empty search keyword, or empty/invalid search fields.",
             "content": {
               "application/json": {
                 "schema": {
@@ -136,8 +137,10 @@
               }
             }
           },
+          "401": { "description": "Missing, invalid, expired, or IP-mismatched search JWT." },
+          "503": { "description": "Search authentication is not configured." },
           "429": {
-            "description": "Global rate limit exceeded: 3 requests per minute.",
+            "description": "Per-IP rate limit exceeded: 3 requests per minute, approximately, per Cloudflare location.",
             "content": {
               "application/json": {
                 "schema": {
@@ -201,6 +204,9 @@
     }
   },
   "components": {
+    "securitySchemes": {
+      "searchBearer": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
     "schemas": {
       "RequestStatus": {
         "type": "object",

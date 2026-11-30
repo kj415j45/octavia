@@ -53,6 +53,10 @@
                     </div>
                 </fieldset>
             </form>
+            <div id="searchChallenge" class="mt-3 d-none">
+                <p class="text-muted mb-2">请完成人机验证以搜索奇域。</p>
+                <div id="turnstileWidget"></div>
+            </div>
         </div>
 
         <div class="my-2 col-10 col-md-8 col-lg-6 d-flex justify-content-center gap-4 text-muted d-none js-pagination-controls">
@@ -109,6 +113,99 @@
             lastBackendPage: 0,
         };
         let isLoading = false;
+        let searchToken = '';
+        let searchTokenExpiresAt = 0;
+        let turnstileScriptPromise;
+
+        function loadTurnstile() {
+            if (window.turnstile) return Promise.resolve();
+            if (turnstileScriptPromise) return turnstileScriptPromise;
+            turnstileScriptPromise = new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                script.async = true;
+                const timeout = setTimeout(() => {
+                    script.remove();
+                    reject(new Error('人机验证加载超时，请重试。'));
+                }, 15000);
+                script.onload = () => {
+                    clearTimeout(timeout);
+                    if (window.turnstile) resolve();
+                    else reject(new Error('人机验证加载失败，请重试。'));
+                };
+                script.onerror = () => {
+                    clearTimeout(timeout);
+                    script.remove();
+                    reject(new Error('人机验证加载失败，请检查网络后重试。'));
+                };
+                document.head.appendChild(script);
+            }).catch((error) => {
+                turnstileScriptPromise = null;
+                throw error;
+            });
+            return turnstileScriptPromise;
+        }
+
+        async function authenticateSearch() {
+            if (!TURNSTILE_SITE_KEY) throw new Error('人机验证尚未配置，请联系管理员。');
+            await loadTurnstile();
+            const challenge = document.getElementById('searchChallenge');
+            challenge.classList.remove('d-none');
+            let widgetId;
+            try {
+                const turnstileToken = await new Promise((resolve, reject) => {
+                    const finish = (error, token) => {
+                        if (error) reject(error);
+                        else resolve(token);
+                    };
+                    widgetId = window.turnstile.render('#turnstileWidget', {
+                        sitekey: TURNSTILE_SITE_KEY,
+                        retry: 'never',
+                        'refresh-expired': 'never',
+                        'refresh-timeout': 'never',
+                        callback: (token) => finish(null, token),
+                        'error-callback': (code) => {
+                            console.error('Turnstile error:', code);
+                            finish(new Error('人机验证失败，请重试。'));
+                            return true;
+                        },
+                        'expired-callback': () => finish(new Error('人机验证已过期，请重试。')),
+                        'timeout-callback': () => finish(new Error('人机验证超时，请重试。')),
+                    });
+                });
+                const authResponse = await fetch('/api/search/auth', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ turnstile_token: turnstileToken }),
+                });
+                const auth = await authResponse.json();
+                if (!authResponse.ok) throw new Error(auth.error || '人机验证失败，请重试。');
+                searchToken = auth.token;
+                searchTokenExpiresAt = Date.now() + auth.expires_in * 1000;
+            } finally {
+                try {
+                    if (widgetId !== undefined) {
+                        await new Promise((resolve) => setTimeout(resolve, 0));
+                        window.turnstile.remove(widgetId);
+                    }
+                } finally {
+                    challenge.classList.add('d-none');
+                }
+            }
+        }
+
+        async function searchWithAuth(query, page, fields) {
+            if (!searchToken || Date.now() >= searchTokenExpiresAt) await authenticateSearch();
+            try {
+                return await searchStageDatabase(query, page, fields, searchToken);
+            } catch (error) {
+                if (error.httpStatus !== 401) throw error;
+                searchToken = '';
+                searchTokenExpiresAt = 0;
+                await authenticateSearch();
+                return await searchStageDatabase(query, page, fields, searchToken);
+            }
+        }
 
         const keywordInput = document.getElementById('keywordInput');
         const searchButton = document.getElementById('searchButton');
@@ -291,6 +388,7 @@
                 }
                 restoreSearchInputs();
             }
+            const previousPage = pageState.displayPage;
             pageState.displayPage = targetPage;
             syncUrl();
 
@@ -300,7 +398,7 @@
                 if (pageState.allResults.length < neededCount && pageState.nextBackendPage) {
                     while (pageState.allResults.length < neededCount && pageState.nextBackendPage) {
                         const nextBackendPage = pageState.lastBackendPage + 1;
-                        const data = await searchStageDatabase(pageState.query, nextBackendPage, pageState.fields);
+                        const data = await searchWithAuth(pageState.query, nextBackendPage, pageState.fields);
                         pageState.allResults.push(...(data.results || []));
                         pageState.nextBackendPage = !!data.next_page;
                         pageState.lastBackendPage = nextBackendPage;
@@ -308,6 +406,8 @@
                 }
                 await renderCurrentDisplayPage();
             } catch (error) {
+                pageState.displayPage = previousPage;
+                syncUrl();
                 console.error('Failed to load more results:', error);
                 setEmptyState('加载失败', error?.message || '请稍后重试。');
                 emptyState.classList.remove('d-none');
@@ -327,7 +427,7 @@
             setLoading(true);
 
             try {
-                const data = await searchStageDatabase(query, 1, fields);
+                const data = await searchWithAuth(query, 1, fields);
                 pageState.allResults = data.results || [];
                 pageState.nextBackendPage = !!data.next_page;
                 pageState.lastBackendPage = 1;
@@ -396,7 +496,7 @@
                 updateSearchButtonState();
                 setLoading(true);
                 try {
-                    const data = await searchStageDatabase(initialQuery, 1, pageState.fields);
+                    const data = await searchWithAuth(initialQuery, 1, pageState.fields);
                     pageState.allResults = data.results || [];
                     pageState.nextBackendPage = !!data.next_page;
                     pageState.lastBackendPage = 1;

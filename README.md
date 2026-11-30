@@ -21,7 +21,7 @@ Octavia 是一个部署在 Cloudflare Workers 上的服务，提供对《原神�
 
 参见 [openapi.json](./openapi.json) 中的接口定义。
 
-任何人都可以使用这些公开接口查询数据，但请注意：
+奇域搜索接口**由于监测到滥用行为，暂停公开服务**。其他公开接口可供查询，但请注意：
 
 - 数据可能会有一定的延迟。
 - 不保证这些接口的稳定性，可能会随时更改或废弃。
@@ -43,11 +43,14 @@ npm install
 - `kv` ，KV 存储，提供彩蛋信息数据
 - `analytics` ，Analytics Engine 数据库，用于记录上游连接情况
 
-按需配置下列三项 secret：
+按需配置下列 secret：
 
 - `ACCOUNT_ID` ，Cloudflare 账号 ID
 - `ANALYTICS_API_TOKEN` ，Analytics Engine API Token，只需要读权限
 - `TOTP_SECRET` ，TOTP 密钥，用于管理后台操作验证
+- `STAGE_SEARCH_RATE_LIMIT_MESSAGE` ，搜索限流提示信息
+- `TURNSTILE_SECRET_KEY` ，Turnstile secret key
+- `SEARCH_JWT_SECRET` ，搜索 JWT 的独立签名密钥，至少 32 字节，使用安全随机值
 
 ### 3) 运行与部署
 

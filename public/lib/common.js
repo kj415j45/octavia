@@ -1,6 +1,7 @@
 // Common utilities for Octavia
 
 const baseUrl = "";
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGZeP9FYEgHiwE_F';
 const AUTO_DETECT_REGION = 'auto';
 let regionMap = {};
 let $Stages = [];
@@ -371,16 +372,20 @@ async function getAuthorInfo(uid) {
     return await response.json();
 }
 
-async function searchStageDatabase(keyword = '', page = 1, fields = ['name']) {
+async function searchStageDatabase(keyword = '', page = 1, fields = ['name'], token = '') {
     const params = new URLSearchParams({
         q: keyword,
         page: `${page}`,
         fields: fields.join(','),
     });
-    const response = await fetch(`${baseUrl}/api/search/stage?${params.toString()}`);
+    const response = await fetch(`${baseUrl}/api/search/stage?${params.toString()}`, {
+        headers: { Authorization: `Bearer ${token}` },
+    });
     const data = await response.json();
     if (!response.ok) {
-        throw new Error(data?.error || `Search request failed with status ${response.status}`);
+        const error = new Error(data?.error || `Search request failed with status ${response.status}`);
+        error.httpStatus = response.status;
+        throw error;
     }
     return data;
 }

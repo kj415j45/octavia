@@ -9,10 +9,13 @@ import { handleMaintain } from './apis/maintain';
 import { runScheduled } from './scheduled';
 import { Global } from './global';
 import { taggedLogger } from './logger';
+import { getSearchIp, issueSearchToken, SearchAuthError, verifySearchToken } from './apis/search_auth';
 
 declare global {
 	interface Env {
 		STAGE_SEARCH_RATE_LIMIT_MESSAGE?: string;
+		TURNSTILE_SECRET_KEY: string;
+		SEARCH_JWT_SECRET: string;
 	}
 }
 
@@ -29,6 +32,21 @@ export default {
 			const url = new URL(request.url);
 			if (url.pathname === '/api/maintain' && request.method === 'POST') {
 				return await handleMaintain(request);
+			}
+			if (url.pathname === '/api/search/auth' && request.method === 'POST') {
+				const ip = getSearchIp(request);
+				let body: unknown;
+				try {
+					body = await request.json();
+				} catch (error) {
+					if (error instanceof SyntaxError) return JSONResponse({ error: 'Invalid JSON body' }, { status: 400 });
+					throw error;
+				}
+				if (!body || typeof body !== 'object' || !('turnstile_token' in body) || typeof body.turnstile_token !== 'string') {
+					return JSONResponse({ error: 'Turnstile verification is required' }, { status: 400 });
+				}
+				const data = await issueSearchToken(body.turnstile_token, ip);
+				return JSONResponse(data, { headers: { 'Cache-Control': 'no-store' } });
 			}
 			if (url.pathname.startsWith('/api/') && request.method === 'GET') {
 				const endpoint = url.pathname.replace('/api/', '');
@@ -58,8 +76,9 @@ export default {
 						}
 					}
 					case 'search/stage': {
+						const subject = await verifySearchToken(request.headers.get('Authorization'), getSearchIp(request));
 						const { success } = await env.STAGE_SEARCH_RATE_LIMITER.limit({
-							key: 'global',
+							key: subject,
 						});
 						if (!success) {
 							const error =
@@ -73,7 +92,7 @@ export default {
 						const page = url.searchParams.get('page');
 						try {
 							const data = await searchStages(keyword, page, url.searchParams.get('fields'));
-							return JSONResponse(data);
+							return JSONResponse(data, { headers: { 'Cache-Control': 'no-store' } });
 						} catch (error) {
 							if (error instanceof InvalidSearchFieldsError) {
 								return JSONResponse({ error: error.message }, { status: 400 });
@@ -111,6 +130,9 @@ export default {
 
 			return new Response('not found', { status: 404 });
 		} catch (e) {
+			if (e instanceof SearchAuthError) {
+				return JSONResponse({ error: e.message }, { status: e.status, headers: { 'Cache-Control': 'no-store' } });
+			}
 			logger.error('Unhandled fetch error:', e);
 			return new Response(null, { status: 500 });
 		}
@@ -132,7 +154,7 @@ export default {
 const corsHeaders = {
 	'Access-Control-Allow-Origin': '*',
 	'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
-	'Access-Control-Allow-Headers': 'Content-Type',
+	'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 	'Access-Control-Max-Age': '86400',
 };
 
