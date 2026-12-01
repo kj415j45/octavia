@@ -14,6 +14,8 @@ import { getSearchIp, issueSearchToken, SearchAuthError, verifySearchToken } fro
 declare global {
 	interface Env {
 		STAGE_SEARCH_RATE_LIMIT_MESSAGE?: string;
+		TURNSTILE_SECRET_KEY?: string;
+		SEARCH_JWT_SECRET?: string;
 		WEB_BOT_AUTH_PRIVATE_JWK?: string;
 	}
 }

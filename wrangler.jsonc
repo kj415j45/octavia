@@ -11,11 +11,11 @@
 	"secrets": {
 		"required": [
 			"TOTP_SECRET",
-			"TURNSTILE_SECRET_KEY",
-			"SEARCH_JWT_SECRET",
 		],
 		"optional": [
 			"STAGE_SEARCH_RATE_LIMIT_MESSAGE",
+			"TURNSTILE_SECRET_KEY",
+			"SEARCH_JWT_SECRET",
 			"WEB_BOT_AUTH_PRIVATE_JWK"
 		]
 	},

@@ -21,6 +21,11 @@ function getSigningSecret(): string {
 	return secret;
 }
 
+function isSearchAuthDisabled(): boolean {
+	const env = Global.getEnv();
+	return !env.TURNSTILE_SECRET_KEY?.trim() && !env.SEARCH_JWT_SECRET?.trim();
+}
+
 function base64url(bytes: Uint8Array): string {
 	return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))
 		.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -46,9 +51,8 @@ export function getSearchIp(request: Request): string {
 	return ip;
 }
 
-export async function issueSearchToken(token: string, ip: string): Promise<{ token: string; expires_in: number }> {
+async function verifyTurnstile(token: string, ip: string): Promise<void> {
 	const secret = Global.getEnv().TURNSTILE_SECRET_KEY;
-	const jwtSecret = getSigningSecret();
 	if (!secret || !secret.trim()) {
 		logger.error('TURNSTILE_SECRET_KEY is not configured');
 		throw new SearchAuthError('Search authentication is unavailable', 503);
@@ -79,7 +83,14 @@ export async function issueSearchToken(token: string, ip: string): Promise<{ tok
 		}
 		throw new SearchAuthError('Turnstile verification failed', 403);
 	}
+}
 
+export async function issueSearchToken(token: string, ip: string): Promise<{ token: string; expires_in: number }> {
+	const authDisabled = isSearchAuthDisabled();
+	const jwtSecret = authDisabled ? 'octavia' : getSigningSecret();
+	if (!authDisabled) {
+		await verifyTurnstile(token, ip);
+	}
 	const now = Math.floor(Date.now() / 1000);
 	const header = base64url(encoder.encode(JSON.stringify(JWT_HEADER)));
 	const payload = base64url(encoder.encode(JSON.stringify({
@@ -91,6 +102,14 @@ export async function issueSearchToken(token: string, ip: string): Promise<{ tok
 }
 
 export async function verifySearchToken(authorization: string | null, ip: string): Promise<string> {
+	const env = Global.getEnv();
+	if (isSearchAuthDisabled()) {
+		return `ip:${ip}`;
+	}
+	if (!env.TURNSTILE_SECRET_KEY?.trim()) {
+		logger.error('TURNSTILE_SECRET_KEY is not configured');
+		throw new SearchAuthError('Search authentication is unavailable', 503);
+	}
 	const secret = getSigningSecret();
 	const match = authorization?.match(/^Bearer ([A-Za-z0-9_.-]+)$/i);
 	if (!match || match[1].length > 4096) throw new SearchAuthError('Invalid search token', 401);
