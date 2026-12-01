@@ -1,6 +1,6 @@
 import { Global } from '../global';
 import { taggedLogger } from '../logger';
-import { Regions } from '../octavia';
+import { crawlFetch, Regions } from '../octavia';
 
 const ACTIVITY_LIST = [
 	{
@@ -14,7 +14,6 @@ const ACTIVITY_LIST = [
 		subId: '1003',
 	},
 ];
-const defaultUA = 'Octavia/1.0.0 (kj415j45/octavia)';
 const logger = taggedLogger('scheduled:activity_stage_list');
 
 // 压缩存储：[guid, first_online_time]，其余字段暂无使用场景
@@ -72,8 +71,7 @@ async function syncAndWriteActivity(eventId: string, region: Regions, subId: str
 		url.searchParams.set('cursor', cursor);
 		url.searchParams.set('sort', '0');
 
-		const response = await fetch(url.toString(), {
-			headers: { 'User-Agent': defaultUA },
+		const response = await crawlFetch(url.toString(), {
 			signal: AbortSignal.timeout(5000),
 		});
 		const json: any = await response.json();

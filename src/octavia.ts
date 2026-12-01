@@ -1,8 +1,151 @@
 const defaultUA = 'Octavia/1.0.0 (kj415j45/octavia)';
 
 import { taggedLogger } from './logger';
+import { Global } from './global';
 
 const logger = taggedLogger('octavia');
+const BOT_AUTH_ORIGIN = 'https://octavia.kj415j45.space';
+const BOT_AUTH_DIRECTORY = `${BOT_AUTH_ORIGIN}/.well-known/http-message-signatures-directory`;
+const SIGNATURE_TTL = 60;
+const MAX_REDIRECTS = 20;
+const encoder = new TextEncoder();
+
+interface BotKey {
+	privateKey: CryptoKey;
+	publicJwk: { kty: 'OKP'; crv: 'Ed25519'; x: string };
+	keyId: string;
+}
+
+function base64(bytes: ArrayBuffer): string {
+	return btoa(Array.from(new Uint8Array(bytes), byte => String.fromCharCode(byte)).join(''));
+}
+
+async function digest(value: string): Promise<string> {
+	return base64(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
+}
+
+async function botKey(): Promise<BotKey> {
+	// Generate and store the private JWK without writing it to a file:
+	// node --input-type=module -e 'const k = await crypto.subtle.generateKey("Ed25519", true, ["sign", "verify"]); console.log(JSON.stringify(await crypto.subtle.exportKey("jwk", k.privateKey)))' | npx wrangler secret put WEB_BOT_AUTH_PRIVATE_JWK
+	const secret = Global.getEnv().WEB_BOT_AUTH_PRIVATE_JWK;
+	if (!secret) throw new Error('Web Bot Auth key is not configured');
+	const jwk: JsonWebKey = JSON.parse(secret);
+	if (jwk.kty !== 'OKP' || jwk.crv !== 'Ed25519' || typeof jwk.x !== 'string' || typeof jwk.d !== 'string') {
+		throw new Error('Invalid Web Bot Auth key');
+	}
+	const publicJwk = { crv: 'Ed25519' as const, kty: 'OKP' as const, x: jwk.x };
+	const privateKey = await crypto.subtle.importKey('jwk', { ...publicJwk, d: jwk.d }, 'Ed25519', false, ['sign']);
+	const keyId = (await digest(JSON.stringify(publicJwk))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+	return { privateKey, publicJwk, keyId };
+}
+
+async function signature(key: BotKey, components: [string, string][], tag: string): Promise<{ input: string; value: string }> {
+	const now = Math.floor(Date.now() / 1000);
+	const params = `(${components.map(([name]) => name).join(' ')});created=${now};expires=${now + SIGNATURE_TTL};keyid="${key.keyId}";alg="ed25519";tag="${tag}"`;
+	const base = [...components.map(([name, value]) => `${name}: ${value}`), `"@signature-params": ${params}`].join('\n');
+	const signed = await crypto.subtle.sign('Ed25519', key.privateKey, encoder.encode(base));
+	return { input: `sig1=${params}`, value: `sig1=:${base64(signed)}:` };
+}
+
+async function signCrawlRequest(url: URL, method: string, headers: Headers, body?: string): Promise<void> {
+	if (url.protocol !== 'https:') throw new Error('Web Bot Auth requires HTTPS');
+	const key = await botKey();
+	const agent = `"${BOT_AUTH_DIRECTORY}"`;
+	const components: [string, string][] = [
+		['"@method"', method],
+		['"@authority"', url.host],
+		['"@path"', url.pathname],
+		['"@query"', url.search || '?'],
+		['"signature-agent"', agent],
+	];
+	let contentDigest: string | undefined;
+	if (body !== undefined) {
+		contentDigest = `sha-256=:${await digest(body)}:`;
+		components.push(['"content-digest"', contentDigest]);
+	}
+	const signed = await signature(key, components, 'web-bot-auth');
+	headers.set('Signature-Agent', agent);
+	headers.set('Signature-Input', signed.input);
+	headers.set('Signature', signed.value);
+	if (contentDigest) headers.set('Content-Digest', contentDigest);
+}
+
+export async function getBotAuthDirectory(request: Request): Promise<Response> {
+	const url = new URL(request.url);
+	if (url.origin !== BOT_AUTH_ORIGIN) return new Response('Not found', { status: 404 });
+	try {
+		const key = await botKey();
+		const body = JSON.stringify({ keys: [key.publicJwk] });
+		const contentDigest = `sha-256=:${await digest(body)}:`;
+		const signed = await signature(key, [
+			['"@authority";req', url.host],
+			['"content-digest"', contentDigest],
+		], 'http-message-signatures-directory');
+		return new Response(body, {
+			headers: {
+				'Content-Type': 'application/http-message-signatures-directory+json',
+				'Content-Digest': contentDigest,
+				'Signature-Input': signed.input,
+				'Signature': signed.value,
+				'Cache-Control': 'no-store',
+			},
+		});
+	} catch {
+		logger.error('Web Bot Auth directory is unavailable: invalid or missing signing key');
+		return new Response('Web Bot Auth directory unavailable', { status: 503, headers: { 'Cache-Control': 'no-store' } });
+	}
+}
+
+interface CrawlRequestInit {
+	method?: 'GET' | 'POST';
+	headers?: HeadersInit;
+	body?: string;
+	signal: AbortSignal;
+}
+
+export async function crawlFetch(input: string, init: CrawlRequestInit): Promise<Response> {
+	let url = new URL(input);
+	let method: string = init.method ?? 'GET';
+	let body = init.body;
+	const headers = new Headers(init.headers);
+	headers.set('User-Agent', headers.get('User-Agent') ?? defaultUA);
+	for (const name of ['Signature-Agent', 'Signature-Input', 'Signature', 'Content-Digest']) headers.delete(name);
+
+	for (let redirects = 0; ; redirects++) {
+		let signedHeaders = new Headers(headers);
+		try {
+			await signCrawlRequest(url, method, signedHeaders, body);
+		} catch {
+			signedHeaders = new Headers(headers);
+			logger.warn('Web Bot Auth signing failed; sending unsigned crawl request');
+		}
+		const response = await fetch(url.toString(), { method, headers: signedHeaders, body, signal: init.signal, redirect: 'manual' });
+		if (![301, 302, 303, 307, 308].includes(response.status)) return response;
+		const location = response.headers.get('Location');
+		if (!location) return response;
+		if (redirects >= MAX_REDIRECTS) {
+			throw new Error('Too many crawl request redirects');
+		}
+		const next = new URL(location, url);
+		if (next.protocol !== 'https:' && next.protocol !== 'http:') {
+			throw new Error('Unsupported crawl redirect protocol');
+		}
+		if (next.origin !== url.origin) {
+			headers.delete('Authorization');
+			headers.delete('Cookie');
+			headers.delete('Proxy-Authorization');
+		}
+		if ((response.status === 303 && method !== 'GET' && method !== 'HEAD') ||
+			((response.status === 301 || response.status === 302) && method === 'POST')) {
+			method = 'GET';
+			body = undefined;
+			headers.delete('Content-Type');
+			headers.delete('Content-Length');
+		}
+		await response.body?.cancel();
+		url = next;
+	}
+}
 
 export enum Regions {
 	CN_GF = 'cn_gf01',
@@ -198,12 +341,12 @@ class Octavia {
 		}
 	}
 
-	protected async request(method: string, endpoint: string, query: Record<string, any>, payload: any): Promise<any> {
+	protected async request(method: 'POST', endpoint: string, query: Record<string, any>, payload: any): Promise<any> {
 		const url = new URL(endpoint);
 		Object.keys(query).forEach((key) => url.searchParams.append(key, query[key]));
 
 		try {
-			const response = await fetch(url.toString(), {
+			const response = await crawlFetch(url.toString(), {
 				method,
 				headers: {
 					'User-Agent': this.userAgent,

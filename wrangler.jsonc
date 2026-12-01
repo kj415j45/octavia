@@ -13,10 +13,13 @@
 			"ACCOUNT_ID",
 			"ANALYTICS_API_TOKEN",
 			"TOTP_SECRET",
-			"STAGE_SEARCH_RATE_LIMIT_MESSAGE",
 			"TURNSTILE_SECRET_KEY",
-			"SEARCH_JWT_SECRET"
+			"SEARCH_JWT_SECRET",
 		],
+		"optional": [
+			"STAGE_SEARCH_RATE_LIMIT_MESSAGE",
+			"WEB_BOT_AUTH_PRIVATE_JWK"
+		]
 	},
 	"routes": [
 		{
@@ -40,6 +43,7 @@
 	"assets": {
 		"directory": "public",
 		"binding": "PUBLIC",
+		"run_worker_first": ["/.well-known/http-message-signatures-directory"],
 	},
 	"kv_namespaces": [
 		{

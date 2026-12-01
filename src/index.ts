@@ -1,6 +1,6 @@
 import { getStageInfo } from './apis/stage_info';
 import { InvalidSearchFieldsError, searchStages } from './apis/stage_search';
-import { StageNotFoundError } from './octavia';
+import { getBotAuthDirectory, StageNotFoundError } from './octavia';
 import { getStatusData } from './apis/status';
 import { getAuthorInfo } from './apis/author';
 import { getActivityStageGuids } from './apis/activity';
@@ -11,11 +11,11 @@ import { Global } from './global';
 import { taggedLogger } from './logger';
 import { getSearchIp, issueSearchToken, SearchAuthError, verifySearchToken } from './apis/search_auth';
 
+// Optional secret
 declare global {
 	interface Env {
 		STAGE_SEARCH_RATE_LIMIT_MESSAGE?: string;
-		TURNSTILE_SECRET_KEY: string;
-		SEARCH_JWT_SECRET: string;
+		WEB_BOT_AUTH_PRIVATE_JWK?: string;
 	}
 }
 
@@ -30,6 +30,9 @@ export default {
 		}
 		try {
 			const url = new URL(request.url);
+			if (url.pathname === '/.well-known/http-message-signatures-directory' && request.method === 'GET') {
+				return await getBotAuthDirectory(request);
+			}
 			if (url.pathname === '/api/maintain' && request.method === 'POST') {
 				return await handleMaintain(request);
 			}
