@@ -1,7 +1,6 @@
 import { getStageInfo } from './apis/stage_info';
 import { InvalidSearchFieldsError, searchStages } from './apis/stage_search';
 import { getBotAuthDirectory, StageNotFoundError } from './octavia';
-import { getStatusData } from './apis/status';
 import { getAuthorInfo } from './apis/author';
 import { getActivityStageGuids } from './apis/activity';
 import { getRandomStageGuid } from './apis/random';
@@ -107,10 +106,6 @@ export default {
 						const hash = url.searchParams.get('hash') || '';
 						const data = await env.kv.get(hash);
 						return TextResponse(data || '');
-					}
-					case 'status': {
-						const data = await getStatusData();
-						return JSONResponse(data);
 					}
 					case 'author': {
 						const id = url.searchParams.get('id') || '';

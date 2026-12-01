@@ -10,8 +10,6 @@
 	"preview_urls": false,
 	"secrets": {
 		"required": [
-			"ACCOUNT_ID",
-			"ANALYTICS_API_TOKEN",
 			"TOTP_SECRET",
 			"TURNSTILE_SECRET_KEY",
 			"SEARCH_JWT_SECRET",
@@ -65,10 +63,4 @@
 			"*/35 * * * *"
 		]
 	},
-	"analytics_engine_datasets": [
-		{
-			"binding": "analytics",
-			"dataset": "octavia",
-		},
-	],
 }

@@ -41,12 +41,9 @@ npm install
 
 - `DB` ，D1 数据库，用于存储奇域数据和作者信息，必须配置
 - `kv` ，KV 存储，提供彩蛋信息数据
-- `analytics` ，Analytics Engine 数据库，用于记录上游连接情况
 
 按需配置下列 secret：
 
-- `ACCOUNT_ID` ，Cloudflare 账号 ID
-- `ANALYTICS_API_TOKEN` ，Analytics Engine API Token，只需要读权限
 - `TOTP_SECRET` ，TOTP 密钥，用于管理后台操作验证
 - `STAGE_SEARCH_RATE_LIMIT_MESSAGE` ，搜索限流提示信息
 - `TURNSTILE_SECRET_KEY` ，Turnstile secret key

@@ -15,7 +15,6 @@
 | 语言 | TypeScript 5.x |
 | 数据库 | Cloudflare D1（SQLite 方言） |
 | KV 存储 | Cloudflare KV Namespace |
-| 可观测性 | Cloudflare Analytics Engine（SQL API） |
 | 静态资源 | Cloudflare Workers Assets (`public/`) |
 | 调度任务 | Cloudflare Cron Triggers |
 | 构建/部署 | Wrangler 4.x |
@@ -35,14 +34,12 @@ octavia/
 │   └── apis/
 │       ├── stage_info.ts     # GET /api/stage — 带缓存的奇域详情
 │       ├── stage_search.ts   # GET /api/search/stage — D1 LIKE 搜索
-│       ├── status.ts         # GET /api/status — Analytics Engine 监控数据
 │       ├── author.ts         # GET /api/author — 作者信息查询
 │       └── maintain.ts       # POST /api/maintain — TOTP 保护的运维接口
 ├── public/               # 静态前端（Bootstrap 5 + 原生 JS）
 │   ├── index.html        # 主页（奇域查询）
 │   ├── database.html     # 奇域数据库
 │   ├── author.html       # 作者页
-│   ├── status.html       # 服务状态
 │   ├── maintain.html     # 运维控制台
 │   └── lib/
 │       ├── common.js     # 前端公共工具（API 调用封装）
@@ -62,10 +59,7 @@ octavia/
 interface Env {
   kv: KVNamespace;          // bonus 内容存储
   DB: D1Database;           // 主数据库
-  analytics: AnalyticsEngineDataset;  // 性能指标写入
   PUBLIC: Fetcher;          // 静态资源绑定
-  ACCOUNT_ID: string;       // Cloudflare 账户 ID（secret）
-  ANALYTICS_API_TOKEN: string; // Analytics SQL API Token（secret）
   TOTP_SECRET: string;      // 运维接口 TOTP 密钥（secret）
 }
 ```
@@ -80,7 +74,6 @@ interface Env {
 | `GET` | `/api/stage?region=&id=` | 奇域详情（带 D1 缓存） |
 | `GET` | `/api/search/stage?q=&page=` | 奇域关键词搜索 |
 | `GET` | `/api/bonus?hash=` | KV 奖励内容读取 |
-| `GET` | `/api/status` | 服务可观测性数据 |
 | `GET` | `/api/author?id=` | 作者信息查询 |
 | `POST` | `/api/maintain` | 运维操作（TOTP 鉴权） |
 | `OPTIONS` | `*` | CORS 预检（全局返回 200） |

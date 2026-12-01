@@ -38,16 +38,10 @@ export async function rotateStageCache() {
 			const oldExpiresAt = row.expires_at as number || 0;
 			const rotateAt = row.rotate_at as number | null || null;
 
-			const startTime = Date.now();
-			let success = true;
-			let errorMsg = '';
-			let endTime;
-
 			let pendingWrite: { result: any; uid: string | null; name: string | null; intro: string | null; description: string | null; expiresAt: number; nextRotateAt: number } | null = null;
 
 			try {
 				const result = await octavia.getStageInfo(region as Regions, stageId);
-				endTime = Date.now();
 
 				// 查询成功：准备更新缓存数据和 rotate_at
 				const newNow = Math.floor(Date.now() / 1000);
@@ -81,8 +75,6 @@ export async function rotateStageCache() {
 
 				pendingWrite = { result, uid, name, intro, description, expiresAt, nextRotateAt };
 			} catch (error: any) {
-				success = false;
-				errorMsg = error.message || 'Unknown error';
 				logger.error(`Failed to query stage ${stageId} in ${region}:`, error);
 
 				// 查询失败：增量退避
@@ -133,14 +125,6 @@ export async function rotateStageCache() {
 				}
 			}
 
-			const duration = (endTime || Date.now()) - startTime;
-
-			// 写入 Analytics Engine
-			env.analytics.writeDataPoint({
-				indexes: [`${region}-${stageId}`],
-				doubles: [duration, success ? 1 : 0],
-				blobs: [success ? '' : errorMsg],
-			});
 		}),
 	);
 }
