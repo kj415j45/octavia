@@ -1,0 +1,1755 @@
+{
+  "title": "千星之约",
+  "groups": [
+    {
+      "id": 1,
+      "name": "璀璨奇匠奖",
+      "items": [
+        {
+          "region": "cn_gf01",
+          "guid": "106037734145"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24436380961"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "闪耀奇匠奖",
+      "items": [
+        {
+          "region": "cn_gf01",
+          "guid": "41375194527"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41489851936"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45803589926"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "80129727990"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "71441067893"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "星辉奇匠奖",
+      "items": [
+        {
+          "region": "cn_gf01",
+          "guid": "24194997269"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67201305906"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "118857667478"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "62849746674"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58797152839"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28739636322"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33027038708"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24208097546"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41622117428"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37115103044"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "62850779438"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "71454057856"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50055358003"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58604159031"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24241067276"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "流光创作奖",
+      "items": [
+        {
+          "region": "cn_gf01",
+          "guid": "62924721426"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67283340087"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67258427052"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37082169294"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37089285645"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37144318935"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45670799123"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "80039867855"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50005422783"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45670077234"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "71683136821"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24379232748"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "63044595227"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24196370929"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24195311528"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41447892329"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "63067373811"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45669866443"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28494509412"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "123126991500"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32861807866"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "80157283983"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54298250868"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28733446311"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24312720231"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24194982378"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37311763189"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37080007810"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "93058315543"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28491635246"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "157498167212"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24269840809"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37083707017"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37323445231"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41566911872"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24438206458"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "114389765432"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24298466014"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45756889955"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75981993600"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41622496186"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45681193859"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45877941291"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "84440162524"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41388699915"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "49965387632"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "127433193046"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24261112101"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54312115914"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "127515595161"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "110125679343"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75812233859"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75942301324"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24444998644"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "346317961298"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33034390919"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50104246790"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54260290968"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41518929015"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41445425680"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "131569827053"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24332023598"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "24627338343"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54261392434"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41575904804"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "88839603020"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "62938199140"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "127275003040"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41375172290"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41541565920"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24266844762"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "62896656400"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67226864944"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28500568937"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24196617115"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24438664672"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54503245707"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50203641227"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50109518674"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24196178299"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45682767283"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "110184754568"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45684172464"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32789608023"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45672385823"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28730052760"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "49970520092"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54260405673"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45912400031"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37115016350"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "49966290792"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50150208908"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24378348105"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32875525254"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28493935582"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24196913328"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28656712086"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "24595944762"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "49965766419"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45809179526"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45669979174"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "161643002537"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24253364483"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24390772053"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "92926808151"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "144462797847"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67313722644"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28529712764"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67153991369"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45761964720"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24445071673"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28739389112"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "58984267758"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28496619613"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "135934541827"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24361744790"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32927749778"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58739864028"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "97224929537"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32809370709"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24204493367"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "148988951574"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45691119768"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45785473429"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32877683901"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37328620959"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32785599482"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37096983453"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37261821515"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45686806606"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28491395437"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41464937986"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75736822028"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37327264524"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "97453028027"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "28923257911"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58793575819"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37194307240"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41376166654"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24194989624"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50207441720"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54502392559"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67161322502"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "71440102402"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28671608546"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41496285498"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "71443718400"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "80272495974"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41423371462"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "114393786793"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "千星启航奖",
+      "items": [
+        {
+          "region": "cn_gf01",
+          "guid": "58560060659"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "71541723776"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28508990861"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45673265755"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45671456200"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28503064842"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54404485970"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37210675155"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37322346080"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45686918045"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41461922659"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24362186527"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "71449933263"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54262280487"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24196113308"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "33197276558"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28675217728"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24234624304"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "110506676680"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24197116564"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24195316992"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "114562700182"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24330371439"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28738669586"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "122994946082"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24335846539"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75789049955"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "63018755348"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24374856569"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "93105697643"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54374645810"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58554802354"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "118771847291"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58670262590"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24351332389"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50133009361"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37328812876"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24195355109"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "97220350850"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37080375556"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "140399650417"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75749025152"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24363365342"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "140159761645"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24337635237"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75977528678"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37137712171"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41481769033"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32858988925"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24196428141"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24442121959"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41375279918"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "80222078562"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24230110657"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28633204469"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24282971528"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24401498542"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32809098530"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28737870751"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24265519293"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41452052373"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "62851133301"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32933803214"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28722817796"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41393514677"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58607083210"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "49986087064"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24196990515"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "84324721466"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "131569970336"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24438480484"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24444558114"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58669613106"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28490073218"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "88862986271"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24444918961"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "135875523515"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33031840983"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "97249727203"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41621749795"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "71441854732"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45670320581"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24195100956"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28499460663"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "97351538531"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32868805656"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24445190014"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45753282413"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28490268099"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41378977775"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33031473597"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33033533122"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41490506133"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67303964092"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "24595981771"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28646299685"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54309415934"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "88747218575"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24271873274"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28501164415"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "131716926092"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45917753453"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67339562523"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "118926692660"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45763665159"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28685739349"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28634027127"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "54668982885"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28611945975"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "88620055918"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28657801287"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54502212129"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41378688505"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "84424695286"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "80045060353"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28574730414"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24198665827"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41614849827"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "49979139760"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24444455839"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "127344607235"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "28924183529"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28736035086"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "50374839333"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67362341107"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "153283918870"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54300390079"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75768368528"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37246598624"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28570742130"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54510099101"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33034972667"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28673782662"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50152298238"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24445054793"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33032797570"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37079905060"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "62975457182"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75738685696"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67388147595"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28597741644"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45781776947"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "97209889965"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "62850340265"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54399214086"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67144713970"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "105799830840"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "101511460800"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41620080742"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "88780980096"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "84377368368"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33033789734"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32786888078"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24374537076"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24395239082"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24445247523"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37157085077"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "75875644057"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33027482221"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24445182985"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24240725313"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "101748415923"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67155481266"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "153053067945"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37267305139"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24445274434"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28740038969"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24367510121"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "58988866989"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "110110044194"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67144958969"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24333906376"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24333059574"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28536034572"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28740241730"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "105946531368"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "122983721385"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28491232943"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "114418401705"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "50398673079"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32786632314"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "28924142410"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41542321262"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28740094384"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50041736657"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33018135028"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24195291238"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28490278824"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "54693899693"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "37261769585"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "84562897665"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "101646505827"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28491264766"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24384250074"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "80039374218"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50209563092"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28514403413"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24270124775"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "67270424478"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24376296022"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24444669026"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28739700447"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "110110307523"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "50207218247"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "118753740990"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58569008899"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41486224570"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "101639368195"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54405448895"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33012904931"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "49967033305"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32889374374"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24294622311"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24309801399"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24438652258"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28740243680"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45771590410"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28732411488"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "97353282839"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28489977010"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33032339223"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41393085315"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28579354766"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24195451448"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "58629754130"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45776261686"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41378674313"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41439286231"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41560274316"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "84334341514"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28539054252"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "33035210976"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "54467875883"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "93158060731"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24198060854"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32952768583"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41617490671"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32785018236"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24204788833"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28739965940"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "绘梦视觉奖",
+      "items": [
+        {
+          "region": "cn_gf01",
+          "guid": "45837288558"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "123066814587"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "63092237691"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41556736881"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "45693205707"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "新锐之星奖",
+      "items": [
+        {
+          "region": "cn_gf01",
+          "guid": "32785638885"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24338237173"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24445038075"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "28490594061"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24261998240"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "41570871963"
+        },
+        {
+          "region": "cn_qd01",
+          "guid": "24629216233"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32786925107"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "32858669240"
+        },
+        {
+          "region": "cn_gf01",
+          "guid": "24244086956"
+        }
+      ]
+    }
+  ]
+}

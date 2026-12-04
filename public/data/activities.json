@@ -62,6 +62,7 @@
   },
   {
     "title": "千星之约",
+    "award": true,
     "match": {
       "list": "e20260923contribution:cn_gf01"
     },
