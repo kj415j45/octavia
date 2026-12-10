@@ -51,6 +51,15 @@ CREATE TABLE IF NOT EXISTS author (
 -- 为author表的主键创建唯一索引
 CREATE UNIQUE INDEX IF NOT EXISTS idx_author_pk ON author(uid);
 
+-- 作者关联：同一 group_id 的账号互相关联；不对会被 INSERT OR REPLACE 的 author 建立外键
+CREATE TABLE IF NOT EXISTS author_association (
+    uid TEXT NOT NULL PRIMARY KEY,
+    group_id TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_author_association_group ON author_association(group_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_author_association_uid ON author_association(uid);
+
 -- 活动奇域列表表：存储运营活动（如投稿评选）对应的奇域列表快照
 CREATE TABLE IF NOT EXISTS activity_stage_list (
     activity_name TEXT NOT NULL PRIMARY KEY,

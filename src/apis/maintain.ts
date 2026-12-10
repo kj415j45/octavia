@@ -3,6 +3,7 @@ import { ROTATE_BATCH_SIZE } from '../schedule/rotate_stage_cache';
 import { Regions } from '../octavia';
 import { Global } from '../global';
 import { taggedLogger } from '../logger';
+import { AuthorAssociationError, manageAuthorAssociation } from '../author_association';
 
 const logger = taggedLogger('api:maintain');
 
@@ -91,6 +92,15 @@ export async function handleMaintain(request: Request): Promise<Response> {
 	const action = body?.action;
 
 	switch (action) {
+		case 'author_association': {
+			try {
+				return jsonOk(await manageAuthorAssociation(body));
+			} catch (error) {
+				if (error instanceof AuthorAssociationError) return jsonError(error.message, error.status);
+				throw error;
+			}
+		}
+
 		case 'flush_cache': {
 			const region = body.region as string;
 			const stage_ids = body.stage_ids as string[];

@@ -164,13 +164,13 @@
     "/api/author": {
       "get": {
         "summary": "Get author details",
-        "description": "Returns author profile and authored stage list. If id has no prefix, the server tries m{id} first and then h{id}.",
+        "description": "Returns author profile, authored stage list, and associated authors. If id has no prefix, the server tries m{id} first and then h{id}. An x-prefixed game UID resolves to a community account when available; otherwise relatedAuthors is empty.",
         "parameters": [
           {
             "name": "id",
             "in": "query",
             "required": true,
-            "description": "Author ID, with optional prefix m or h. `m` stands for 米游社 (MYS) and `h` stands for HoYoLAB (HYL). For example, `m123456`, `h123456`. If prefix is omitted, the server will try both and return the first match. Note that author IDs are not guaranteed to be unique across platforms.",
+            "description": "Author ID, with optional prefix m or h, or x followed by a game UID. `m` stands for 米游社 (MYS) and `h` stands for HoYoLAB (HYL). If prefix is omitted, the server tries m first and then h. Author IDs are not guaranteed to be unique across platforms.",
             "schema": {
               "type": "string",
               "minLength": 1
@@ -526,7 +526,8 @@
         "type": "object",
         "properties": {
           "uid": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "avatar": {
             "type": "string",
@@ -544,6 +545,13 @@
             "type": "string",
             "nullable": true
           },
+          "relatedAuthors": {
+            "type": "array",
+            "description": "Other associated community accounts; their stages are not merged.",
+            "items": {
+              "$ref": "#/components/schemas/AssociatedAuthor"
+            }
+          },
           "stages": {
             "type": "array",
             "items": {
@@ -557,8 +565,19 @@
           "name",
           "ingameName",
           "pendant",
+          "relatedAuthors",
           "stages"
         ]
+      },
+      "AssociatedAuthor": {
+        "type": "object",
+        "properties": {
+          "uid": { "type": "string" },
+          "name": { "type": "string", "nullable": true },
+          "ingameName": { "type": "string", "nullable": true },
+          "avatar": { "type": "string", "nullable": true }
+        },
+        "required": ["uid", "name", "ingameName", "avatar"]
       },
       "BadRequestError": {
         "type": "object",

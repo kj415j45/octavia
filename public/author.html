@@ -54,6 +54,61 @@
         .platform-link:hover {
             opacity: 1;
         }
+
+        .related-author-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 220px;
+            max-width: 100%;
+            padding: 0.6rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: 0.75rem;
+            color: inherit;
+            text-align: left;
+            text-decoration: none;
+        }
+
+        .related-author-card:hover,
+        .related-author-card:focus-visible {
+            background: var(--bs-tertiary-bg);
+            color: inherit;
+        }
+
+        .related-author-avatar {
+            position: relative;
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+        }
+
+        .related-author-avatar > img:first-child {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .related-author-badge {
+            position: absolute;
+            right: -3px;
+            bottom: -3px;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--bs-body-bg);
+            border-radius: 50%;
+            background: var(--bs-body-bg);
+        }
+
+        .related-author-name {
+            min-width: 0;
+        }
+
+        .related-author-name > div {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     </style>
 </head>
 
@@ -95,6 +150,8 @@
     <!-- Common utilities -->
     <script src="/lib/common.js"></script>
     <script>
+        const defaultAuthorAvatar = 'https://bbs-static.miyoushe.com/upload/op_manual_upload/ugc_community/1769653604473developer_default_avatar.png';
+
         async function loadAuthorInfo() {
             const urlPattern = /author\/([^\/]+)/;
             const match = window.location.pathname.match(urlPattern);
@@ -196,7 +253,7 @@
             authorInfoDiv.innerHTML = `
                 <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-4 text-center text-md-start">
                     <div class="author-avatar-container flex-shrink-0">
-                        <img src="${author.avatar || 'https://bbs-static.miyoushe.com/upload/op_manual_upload/ugc_community/1769653604473developer_default_avatar.png'}" 
+                        <img src="${author.avatar || defaultAuthorAvatar}"
                              alt="${author.name}" 
                              class="author-avatar" />
                         ${author.pendant ? `<img src="${author.pendant}" alt="Avatar Frame" class="author-pendant" />` : ''}
@@ -217,7 +274,50 @@
                         ${accountPageLink}
                     </div>
                 </div>
+                <div id="relatedAuthors"></div>
             `;
+
+            if (author.relatedAuthors?.length) {
+                const container = document.getElementById('relatedAuthors');
+                container.className = 'mt-3 pt-3 border-top text-md-start';
+                const label = document.createElement('div');
+                label.className = 'text-muted small';
+                label.textContent = '关联作者';
+                container.appendChild(label);
+                const list = document.createElement('div');
+                list.className = 'd-flex flex-wrap gap-2 mt-2 justify-content-center justify-content-md-start';
+                container.appendChild(list);
+                for (const related of author.relatedAuthors) {
+                    if (!/^[mh]\d+$/.test(related.uid)) continue;
+                    const link = document.createElement('a');
+                    link.href = `/author/${encodeURIComponent(related.uid)}`;
+                    link.className = 'related-author-card';
+
+                    const avatarContainer = document.createElement('span');
+                    avatarContainer.className = 'related-author-avatar';
+                    const avatar = document.createElement('img');
+                    avatar.src = related.avatar || defaultAuthorAvatar;
+                    avatar.alt = '';
+                    const badge = document.createElement('img');
+                    badge.className = 'related-author-badge';
+                    const isMiyoushe = related.uid.startsWith('m');
+                    badge.src = isMiyoushe ? '/lib/miyoushe.png' : '/lib/hoyolab.png';
+                    badge.alt = isMiyoushe ? '米游社' : 'HoYoLAB';
+                    avatarContainer.append(avatar, badge);
+
+                    const names = document.createElement('span');
+                    names.className = 'related-author-name';
+                    const name = document.createElement('div');
+                    name.className = 'fw-semibold';
+                    name.textContent = related.name || '未知作者';
+                    const ingameName = document.createElement('div');
+                    ingameName.className = 'small text-muted';
+                    ingameName.textContent = related.ingameName || '暂无游戏内名称';
+                    names.append(name, ingameName);
+                    link.append(avatarContainer, names);
+                    list.appendChild(link);
+                }
+            }
         }
 
         // Compute the author's in-game UID for each server that has stages.

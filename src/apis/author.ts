@@ -1,4 +1,5 @@
 import { Global } from '../global';
+import { getAssociatedAuthors } from '../author_association';
 
 export async function getAuthorInfo(id: string) {
 	const db = Global.getEnv().DB;
@@ -68,6 +69,7 @@ export async function getAuthorInfo(id: string) {
 			name: null,
 			ingameName: gameOnlyFallback.name,
 			pendant: null,
+			relatedAuthors: [],
 			stages: stages.results.map((s: any) => ({
 				region: s.region,
 				stageId: s.stage_id,
@@ -85,6 +87,7 @@ export async function getAuthorInfo(id: string) {
 		name: author.name,
 		ingameName: author.ingame_name,
 		pendant: author.pendant,
+		relatedAuthors: await getAssociatedAuthors(uid),
 		stages: stages.results.map((s: any) => ({
 			region: s.region,
 			stageId: s.stage_id,

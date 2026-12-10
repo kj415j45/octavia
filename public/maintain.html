@@ -113,6 +113,25 @@
             </div>
         </div>
 
+        <div class="card mb-4">
+            <div class="card-header"><h5 class="mb-0">作者关联管理</h5></div>
+            <div class="card-body">
+                <p class="text-muted small">输入已收录作者的完整 UID（m 或 h 前缀）。关联账号的奇域不会合并。</p>
+                <div class="mb-3">
+                    <label class="form-label" for="associationUid">已知作者 UID</label>
+                    <input id="associationUid" type="text" class="form-control font-monospace" placeholder="例如 m123456" />
+                </div>
+                <button class="btn btn-secondary" onclick="triggerAction('association_inspect')">查询关联</button>
+                <div id="associationMembers" class="mt-3"></div>
+                <div class="mt-3 mb-2">
+                    <label class="form-label" for="associationTarget">要关联的作者 UID</label>
+                    <input id="associationTarget" type="text" class="form-control font-monospace" placeholder="例如 h123456" />
+                </div>
+                <button class="btn btn-success" onclick="triggerAction('association_preview')">预览并关联</button>
+                <div id="associationResult" class="mt-3"></div>
+            </div>
+        </div>
+
         <!-- ── 统计数据 ── -->
         <div class="card mb-4">
             <div class="card-header"><h5 class="mb-0">统计数据</h5></div>
@@ -211,6 +230,7 @@
         const API = '/api/maintain';
         let pendingResolve = null;
         let pendingReject = null;
+        let pendingToken = null;
 
         // ── 从 regions.json 填充服务器下拉 ─────────────────────────────────
         getRegionMap()
@@ -241,6 +261,7 @@
         totpModalEl.addEventListener('show.bs.modal', () => {
             totpInput.value = '';
             totpError.style.display = 'none';
+            pendingToken = null;
             totpInput.focus();
         });
 
@@ -255,20 +276,16 @@
                 showTotpError('请输入 6 位数字验证码');
                 return;
             }
-            if (pendingResolve) {
-                pendingResolve(code);
-                pendingResolve = null;
-                pendingReject = null;
-            }
+            pendingToken = code;
             totpModal.hide();
         });
 
         totpModalEl.addEventListener('hidden.bs.modal', () => {
-            if (pendingReject) {
-                pendingReject(new Error('cancelled'));
-                pendingResolve = null;
-                pendingReject = null;
-            }
+            if (pendingResolve && pendingToken !== null) pendingResolve(pendingToken);
+            else if (pendingReject) pendingReject(new Error('cancelled'));
+            pendingResolve = null;
+            pendingReject = null;
+            pendingToken = null;
         });
 
         function showTotpError(msg) {
@@ -365,9 +382,93 @@
             }
         }
 
+        const associationUid = document.getElementById('associationUid');
+        const associationMembers = document.getElementById('associationMembers');
+        associationUid.addEventListener('input', () => {
+            associationMembers.replaceChildren();
+            document.getElementById('associationResult').replaceChildren();
+        });
+
+        function renderAssociation(uid, members) {
+            associationMembers.replaceChildren();
+            const heading = document.createElement('div');
+            heading.className = 'fw-semibold mb-2';
+            heading.textContent = members.length > 1 ? '当前关联作者' : '该作者暂无关联';
+            associationMembers.appendChild(heading);
+            for (const member of members) {
+                const row = document.createElement('div');
+                row.className = 'd-flex align-items-center gap-2 mb-2';
+                const link = document.createElement('a');
+                link.href = `/author/${encodeURIComponent(member.uid)}`;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.textContent = `${member.name || member.ingameName || '未知作者'} (${member.uid})`;
+                row.appendChild(link);
+                if (member.uid !== uid) {
+                    const button = document.createElement('button');
+                    button.className = 'btn btn-sm btn-outline-danger';
+                    button.textContent = '移除';
+                    button.addEventListener('click', async () => {
+                        if (associationUid.value.trim() !== uid) return;
+                        if (!confirm(`确定将 ${member.uid} 移出此关联吗？`)) return;
+                        setLoading(button, true);
+                        try {
+                            const result = await callApi({
+                                action: 'author_association', operation: 'remove', uid,
+                                target_uid: member.uid, snapshot: members.map((item) => item.uid),
+                            });
+                            renderResult('associationResult', result);
+                            if (result.ok) renderAssociation(uid, result.data.members);
+                        } catch (error) {
+                            if (error.message !== 'cancelled') {
+                                console.error(error);
+                                alert(`操作失败: ${error.message}`);
+                            }
+                        } finally {
+                            setLoading(button, false);
+                        }
+                    });
+                    row.appendChild(button);
+                }
+                associationMembers.appendChild(row);
+            }
+        }
+
         // ── 操作处理器 ─────────────────────────────────────────────────────────
 
         const handlers = {
+            association_inspect: async () => {
+                const uid = associationUid.value.trim();
+                if (!uid) { alert('请输入已知作者 UID'); return; }
+                const result = await callApi({ action: 'author_association', operation: 'inspect', uid });
+                if (!result.ok) {
+                    associationMembers.replaceChildren();
+                    renderResult('associationResult', result);
+                    return;
+                }
+                document.getElementById('associationResult').replaceChildren();
+                if (associationUid.value.trim() === uid) renderAssociation(uid, result.data.members);
+            },
+
+            association_preview: async () => {
+                const uid = associationUid.value.trim();
+                const target_uid = document.getElementById('associationTarget').value.trim();
+                if (!uid || !target_uid) { alert('请输入两个作者 UID'); return; }
+                const preview = await callApi({ action: 'author_association', operation: 'preview', uid, target_uid });
+                if (!preview.ok) { renderResult('associationResult', preview); return; }
+                const describe = (members) => members.map((member) =>
+                    `${member.name || member.ingameName || '未知作者'} (${member.uid})`).join('\n');
+                const message = `确定关联以下所有作者吗？若双方已有其他关联，将合并所有成员：\n\n${describe(preview.data.source)}\n\n${describe(preview.data.target)}`;
+                if (!confirm(message)) return;
+                const result = await callApi({
+                    action: 'author_association', operation: 'merge', uid, target_uid,
+                    source_snapshot: preview.data.source.map((member) => member.uid),
+                    target_snapshot: preview.data.target.map((member) => member.uid),
+                });
+                renderResult('associationResult', result);
+                if (result.ok && associationUid.value.trim() === uid) renderAssociation(uid, result.data.members);
+            },
+
             flush_cache: async (btn) => {
                 const region = document.getElementById('flushRegion').value;
                 const raw = document.getElementById('flushStageIds').value;
