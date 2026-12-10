@@ -82,6 +82,13 @@
     "link": "https://www.miyoushe.com/ys/article/76575556"
   },
   {
+    "title": "NextStep",
+    "match": {
+      "description": "#NextStep"
+    },
+    "link": "https://discord.com/channels/1163728255283642450/1417350848799051806/1537889982704914546"
+  },
+  {
     "title": "SpookyRealm",
     "match": {
       "description": "#SpookyRealm"
