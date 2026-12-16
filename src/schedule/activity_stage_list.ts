@@ -4,14 +4,9 @@ import { crawlFetch, Regions } from '../octavia';
 
 const ACTIVITY_LIST = [
 	{
-		eventId: 'e20261104contribution',
+		eventId: 'e20261216contribution',
 		region: Regions.CN_GF,
-		subId: '1002',
-	},
-	{
-		eventId: 'e20261104contribution',
-		region: Regions.CN_GF,
-		subId: '1003',
+		subId: '1005',
 	},
 ];
 const logger = taggedLogger('scheduled:activity_stage_list');
